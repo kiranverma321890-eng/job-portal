@@ -1,4 +1,4 @@
-```django
+
 {% extends 'base.html' %}
 {% load static %}
 
@@ -56,7 +56,7 @@
                     Last Date: {{ j.lastdate }}
                 </p>
 
-                <a href="{% url 'applyjob' j.id %}">
+                <a href="{% url 'applyjob' j.id %}" class="btn btn-gradient rounded-pill px-4" style="color:white;">
                     Apply Now →
                 </a>
 

@@ -5,33 +5,87 @@
 
 {% block content %}
 
-<!--HERO SECTION-->
-<style>
-
-</style>
+<!-- HERO SECTION -->
 <section class="hero">
 
     <div class="container">
 
-        <div class="row align-items-center">
+        <div class="row align-items-center g-5">
 
             <div class="col-lg-6">
 
-                <h1 style="color:white; font-size: 55px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;font-weight: 700;">
-                    Find Your Dream Job
+                <span class="hero-eyebrow">
+                    <i class="bi bi-stars me-2"></i>Recruitment by Galaxy Resources
+                </span>
+
+                <h1 class="hero-title">
+                    Find Your <span class="hero-highlight">Dream Job</span>
                 </h1>
 
-                <p style="font-size: larger;font-weight: 400;font-family: sans-serif;">
+                <p class="hero-text">
                     Explore opportunities from trusted companies across India.
                 </p>
 
-                <a href="{% url 'jobs' %}" class="btn btn-gradient me-3">
-                    Explore Jobs
-                </a>
+                <form class="hero-search" action="{% url 'jobs' %}" method="get" role="search">
 
-                <a href="{% url 'register' %}" class="btn btn-outline-light">
-                    Create Account
-                </a>
+                    <div class="hero-search-field">
+                        <i class="bi bi-search"></i>
+                        <input type="text" name="q" placeholder="Job title or keyword"
+                            aria-label="Job title or keyword">
+                    </div>
+
+                    <div class="hero-search-field">
+                        <i class="bi bi-geo-alt"></i>
+                        <input type="text" name="location" placeholder="City"
+                            aria-label="City">
+                    </div>
+
+                    <button type="submit" class="btn-accent">Search Jobs</button>
+
+                </form>
+
+                {% if not user.is_authenticated %}
+                <p class="hero-note">
+                    New here?
+                    <a href="{% url 'register' %}">Create a free account <i class="bi bi-arrow-right"></i></a>
+                </p>
+                {% endif %}
+
+            </div>
+
+            <div class="col-lg-6 d-none d-lg-block">
+
+                <!-- Decorative only -->
+                <div class="hero-visual" aria-hidden="true">
+
+                    <div class="float-card fc-1">
+                        <span class="ico"><i class="bi bi-briefcase-fill"></i></span>
+                        <div>
+                            <strong>Senior Accountant</strong>
+                            <small>Kanpur &middot; Full-time</small>
+                        </div>
+                        <span class="pill">New</span>
+                    </div>
+
+                    <div class="float-card fc-2">
+                        <span class="ico"><i class="bi bi-code-slash"></i></span>
+                        <div>
+                            <strong>Python Developer</strong>
+                            <small>Lucknow &middot; Hybrid</small>
+                        </div>
+                        <span class="pill">Hot</span>
+                    </div>
+
+                    <div class="float-card fc-3">
+                        <span class="ico"><i class="bi bi-people-fill"></i></span>
+                        <div>
+                            <strong>HR Executive</strong>
+                            <small>Noida &middot; On-site</small>
+                        </div>
+                        <span class="pill">Open</span>
+                    </div>
+
+                </div>
 
             </div>
 
@@ -40,10 +94,9 @@
     </div>
 
 </section>
+<!-- HERO SECTION END -->
 
-<!--HERO SECTION END-->
-
-<!--  ABOUT PREVIEW SECTION STARTS-->
+<!-- ABOUT PREVIEW SECTION -->
 <section class="about-preview">
 
     <div class="container">
@@ -70,98 +123,50 @@
                     </p>
 
                     <div class="mt-4">
-
                         <a href="{% url 'about' %}" class="btn btn-gradient rounded-pill px-4">
-
                             Explore More
                             <i class="bi bi-arrow-right ms-2"></i>
-
                         </a>
-
                     </div>
 
                 </div>
 
             </div>
-
 
             <div class="col-lg-6">
 
                 <div class="row g-4">
 
                     <div class="col-md-6">
-
                         <div class="glass-card p-4 text-center hover-lift">
-
                             <i class="bi bi-people-fill display-5 text-info"></i>
-
-                            <h5 class="mt-3">
-                                Expert Recruitment
-                            </h5>
-
-                            <p class="text-muted">
-                                Professional hiring solutions for modern businesses.
-                            </p>
-
+                            <h5 class="mt-3">Expert Recruitment</h5>
+                            <p class="text-muted">Hiring solutions for modern businesses.</p>
                         </div>
-
                     </div>
 
-
                     <div class="col-md-6">
-
                         <div class="glass-card p-4 text-center hover-lift">
-
                             <i class="bi bi-building display-5 text-info"></i>
-
-                            <h5 class="mt-3">
-                                Corporate Hiring
-                            </h5>
-
-                            <p class="text-muted">
-                                Connecting organizations with skilled professionals.
-                            </p>
-
+                            <h5 class="mt-3">Corporate Hiring</h5>
+                            <p class="text-muted">Connecting organizations with skilled professionals.</p>
                         </div>
-
                     </div>
 
-
                     <div class="col-md-6">
-
                         <div class="glass-card p-4 text-center hover-lift">
-
                             <i class="bi bi-person-check-fill display-5 text-info"></i>
-
-                            <h5 class="mt-3">
-                                Career Growth
-                            </h5>
-
-                            <p class="text-muted">
-                                Helping candidates achieve professional success.
-                            </p>
-
+                            <h5 class="mt-3">Career Growth</h5>
+                            <p class="text-muted">Helping candidates achieve success.</p>
                         </div>
-
                     </div>
 
-
                     <div class="col-md-6">
-
                         <div class="glass-card p-4 text-center hover-lift">
-
                             <i class="bi bi-award-fill display-5 text-info"></i>
-
-                            <h5 class="mt-3">
-                                Trusted Partner
-                            </h5>
-
-                            <p class="text-muted">
-                                Reliable recruitment support for companies.
-                            </p>
-
+                            <h5 class="mt-3">Trusted Partner</h5>
+                            <p class="text-muted">Reliable recruitment support for companies.</p>
                         </div>
-
                     </div>
 
                 </div>
@@ -173,117 +178,73 @@
     </div>
 
 </section>
-<!--  ABOUT PREVIEW SECTION END-->
-<!--STATISTICS SECTION-->
+<!-- ABOUT PREVIEW SECTION END -->
+
+<!-- STATISTICS SECTION -->
 <div class="container mb-4">
 
-
-    <div class="glass-card statistics-wrapper p-5">
-
+    <div class="glass-card statistics-wrapper p-4 p-md-5">
 
         <div class="row g-4 text-center">
 
-
-            <div class="col-lg-3 col-md-6">
-
+            <div class="col-lg-3 col-6">
                 <div class="stat-item">
-
                     <i class="bi bi-briefcase-fill text-info display-6"></i>
-
-                    <h2 class="counter mt-3" data-target="500">
-                        0+
-                    </h2>
-
-                    <p>
-                        Jobs Posted
-                    </p>
-
+                    <h2 class="counter mt-3" data-target="500">0+</h2>
+                    <p>Jobs Posted</p>
                 </div>
-
             </div>
 
-
-
-            <div class="col-lg-3 col-md-6">
-
+            <div class="col-lg-3 col-6">
                 <div class="stat-item">
-
                     <i class="bi bi-buildings-fill text-info display-6"></i>
-
-                    <h2 class="counter mt-3" data-target="300">
-                        0+
-                    </h2>
-
-                    <p>
-                        Partner Companies
-                    </p>
-
+                    <h2 class="counter mt-3" data-target="300">0+</h2>
+                    <p>Partner Companies</p>
                 </div>
-
             </div>
 
-
-
-            <div class="col-lg-3 col-md-6">
-
+            <div class="col-lg-3 col-6">
                 <div class="stat-item">
-
                     <i class="bi bi-people-fill text-info display-6"></i>
-
-                    <h2 class="counter mt-3" data-target="15000">
-                        0+
-                    </h2>
-
-                    <p>
-                        Candidates
-                    </p>
-
+                    <h2 class="counter mt-3" data-target="15000">0+</h2>
+                    <p>Candidates</p>
                 </div>
-
             </div>
 
-
-
-            <div class="col-lg-3 col-md-6">
-
+            <div class="col-lg-3 col-6">
                 <div class="stat-item">
-
                     <i class="bi bi-trophy-fill text-info display-6"></i>
-                    <h2 class="counter mt-3" data-target="98">
-                        0%
-                    </h2>
-                    <p>
-                        Success Rate
-                    </p>
+                    <h2 class="counter mt-3" data-target="98">0%</h2>
+                    <p>Success Rate</p>
                 </div>
             </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- STATISTICS SECTION END -->
+
+<!-- HOW WE WORK -->
+<section class="contact-page-hero" id="c">
+    <div class="contact-page-overlay"></div>
+
+    <div class="container">
+        <div class="contact-page-title text-center">
+            <h1>How do we work?</h1>
         </div>
     </div>
-</div>
-<!--STATISTICS SECTION END-->
-
-<!-- FEATURES SECTION-->
- <section class="contact-page-hero" id="c">
-  <div class="contact-page-overlay"></div>
-
-  <div class="container">
-    <div class="contact-page-title text-center">
-      <h1>How do we work?</h1>
-    </div>
-  </div>
 </section>
-<div class="container">
+
+<div class="container pb-4">
     <div class="row g-4">
+
         <div class="col-lg-3 col-md-6">
-            <div class="glass-card p-4 text-center hover-lift feature-card">
+            <div class="glass-card p-4 text-center hover-lift feature-card h-100">
                 <i class="bi bi-person-plus-fill text-info display-5"></i>
-                <h5 class="mt-4">
-                    Register
-                </h5>
-                <p>
-                    Create your job seeker account with your basic details,
-                    qualification, experience, and key skills.
-                </p>
+                <h5 class="mt-4">Register</h5>
+                <p>Create your job seeker account with your details, and key skills.</p>
                 <div class="mt-4">
                     <a href="{% url 'register' %}" class="btn btn-gradient rounded-pill px-4">
                         Register
@@ -294,103 +255,57 @@
         </div>
 
         <div class="col-lg-3 col-md-6">
-
-            <div class="glass-card p-4 text-center hover-lift feature-card">
-
+            <div class="glass-card p-4 text-center hover-lift feature-card h-100">
                 <i class="bi bi-box-arrow-in-right text-info display-5"></i>
-
-                <h5 class="mt-4">
-                    Login
-                </h5>
-
-                <p>
-                    Sign in to your account and keep your job search
-                    information in one place.
-                </p>
+                <h5 class="mt-4">Login</h5>
+                <p>Sign in to your account and keep your job search information in one place.</p>
                 <div class="mt-4">
-
                     <a href="{% url 'login' %}" class="btn btn-gradient rounded-pill px-4">
-
                         Login
                         <i class="bi bi-arrow-right ms-2"></i>
-
                     </a>
-
                 </div>
             </div>
-
         </div>
 
-
         <div class="col-lg-3 col-md-6">
-
-            <div class="glass-card p-4 text-center hover-lift feature-card">
-
+            <div class="glass-card p-4 text-center hover-lift feature-card h-100">
                 <i class="bi bi-search text-info display-5"></i>
-
-                <h5 class="mt-4">
-                    Explore Jobs
-                </h5>
-
-                <p>
-                    Browse available jobs by role, location, salary,
-                    experience, and job type.
-                </p>
+                <h5 class="mt-4">Explore Jobs</h5>
+                <p>Browse available jobs by role, location, salary, experience, and job type.</p>
                 <div class="mt-4">
-
                     <a href="{% url 'jobs' %}" class="btn btn-gradient rounded-pill px-4">
-
                         Explore Jobs
                         <i class="bi bi-arrow-right ms-2"></i>
-
                     </a>
-
                 </div>
             </div>
-
         </div>
-
 
         <div class="col-lg-3 col-md-6">
-
-            <div class="glass-card p-4 text-center hover-lift feature-card">
-
+            <div class="glass-card p-4 text-center hover-lift feature-card h-100">
                 <i class="bi bi-send-check-fill text-info display-5"></i>
-
-                <h5 class="mt-4">
-                    Apply
-                </h5>
-
-                <p>
-                    Find a suitable opening and submit your application
-                    to start your recruitment journey.
-                </p>
+                <h5 class="mt-4">Apply</h5>
+                <p>Find a suitable opening and submit your application.</p>
                 <div class="mt-4">
-
                     <a href="{% url 'jobs' %}" class="btn btn-gradient rounded-pill px-4">
-
                         Apply Jobs
                         <i class="bi bi-arrow-right ms-2"></i>
-
                     </a>
-
                 </div>
             </div>
-
         </div>
-
 
     </div>
 </div>
+<!-- HOW WE WORK END -->
 
-<!-- FEATURES SECTION-->
-
-<!--REVIEW SECTION-->
+<!-- REVIEW SECTION -->
 <section class="review-section">
 
     <div class="review-box">
 
-        <div class="text-center mb-5">
+        <div class="text-center mb-5 px-3">
 
             <h2 class="section-title mt-2">
                 Review Of The Users
@@ -409,38 +324,51 @@
                 <div class="review-card">
                     <h4>Amit Singh</h4>
                     <span>HR Manager</span>
-                    <p>
-                        Smooth and transparent recruitment process.
-                    </p>
+                    <p>Smooth and transparent recruitment process.</p>
                 </div>
-
 
                 <div class="review-card">
                     <h4>Priya Verma</h4>
                     <span>Regional Director</span>
-                    <p>
-                        Genuine opportunities and professional guidance.
-                    </p>
+                    <p>Genuine opportunities and professional guidance.</p>
                 </div>
-
 
                 <div class="review-card">
                     <h4>Neha Kapoor</h4>
                     <span>CFO</span>
-                    <p>
-                        Excellent hiring support and quality candidates.
-                    </p>
+                    <p>Excellent hiring support and quality candidates.</p>
                 </div>
-
 
                 <div class="review-card">
                     <h4>Rahul Sharma</h4>
                     <span>CEO</span>
-                    <p>
-                        Professional recruitment experience.
-                    </p>
+                    <p>Professional recruitment experience.</p>
                 </div>
 
+                <!-- Duplicate set: required for a seamless -50% loop -->
+                <div class="review-card" aria-hidden="true">
+                    <h4>Amit Singh</h4>
+                    <span>HR Manager</span>
+                    <p>Smooth and transparent recruitment process.</p>
+                </div>
+
+                <div class="review-card" aria-hidden="true">
+                    <h4>Priya Verma</h4>
+                    <span>Regional Director</span>
+                    <p>Genuine opportunities and professional guidance.</p>
+                </div>
+
+                <div class="review-card" aria-hidden="true">
+                    <h4>Neha Kapoor</h4>
+                    <span>CFO</span>
+                    <p>Excellent hiring support and quality candidates.</p>
+                </div>
+
+                <div class="review-card" aria-hidden="true">
+                    <h4>Rahul Sharma</h4>
+                    <span>CEO</span>
+                    <p>Professional recruitment experience.</p>
+                </div>
 
             </div>
 
@@ -449,5 +377,6 @@
     </div>
 
 </section>
-<!--REVIEW SECTION END-->
+<!-- REVIEW SECTION END -->
+
 {% endblock %}

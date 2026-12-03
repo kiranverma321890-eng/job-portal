@@ -6,9 +6,9 @@
 {% block content %}
 
 <!-- PAGE HEADER-->
-<section class="page-banner position-relative overflow-hidden">
+<section class="page-banner position-relative overflow-hidden" style="background-color: #1E3A5F;">
     <div class="container">
-        <div class="row align-items-center min-vh-20" style="margin-top: -20px;">
+        <div class="row align-items-center">
 
             <div class="col-lg-7">
                 <span class="badge bg-primary-subtle text-info px-3 py-2 rounded-pill mb-3">
@@ -37,19 +37,15 @@
 </section>
 
 <!-- FAQ CATEGORIES-->
-<section class="pb-5">
+<section class="faq-list-section py-5">
 
     <div class="container">
 
-        <div class="row text-center g-4 mb-5">
+        <div class="row justify-content-center">
 
-            <!-- FAQ ACCORDION-->
+            <div class="col-lg-10">
 
-            <div class="row justify-content-center">
-
-                <div class="col-lg-10">
-
-                    <div class="accordion accordion-flush" id="faqAccordion">
+                <div class="accordion accordion-flush" id="faqAccordion">
 
                         <!-- FAQ 1 -->
 
@@ -227,22 +223,21 @@
 
                         </div>
 
-                    </div>
-
                 </div>
 
-            </div><hr>
+            </div>
 
         </div>
 
+    </div>
 </section>
 <!-- SUPPORT CTA -->
-<section class="mt-0">
+<section class="faq-support-section">
 
-    <div class="container" style="margin-top: -130px;">
-        <div class="row">
-            <div class="col-6">
-                <div class="glass-card text-center py-4">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-md-6">
+                <div class="glass-card faq-support-card text-center py-4 px-3">
 
                     <i class="bi bi-headset display-2 text-info mb-3"></i>
 
@@ -251,7 +246,6 @@
                         Still Need Help?
 
                     </h2>
-                    </p>
                     <a href="{% url 'contact' %}" class="btn btn-info btn-lg px-5"
                         style="background-color: #1E3A5F; color:white">
 
@@ -262,13 +256,13 @@
                     </a>
                 </div>
             </div>
-            <div class="col-6">
-                <div class="contact-image-card mb-4"> <img src="{% static 'images/j.png' %}" style="width:630px; margin-top:20px; border-radius: 25px; height: 250px;"
-                        alt="Galaxy Resources"> </div>
+            <div class="col-md-6">
+                <div class="contact-image-card faq-support-image">
+                    <img src="{% static 'images/j.png' %}" alt="Galaxy Resources">
+                </div>
             </div>
         </div>
 
-    </div>
     </div>
 </section>
 {% endblock %}

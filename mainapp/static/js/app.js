@@ -1,44 +1,90 @@
-// STATISTICS COUNTER
+// STATISTICS COUNTER (runs when scrolled into view)
 document.addEventListener("DOMContentLoaded", function () {
 
     const counters = document.querySelectorAll(".counter");
+    if (!counters.length) return;
 
-    counters.forEach(counter => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        const updateCounter = () => {
+    function format(el, value) {
+        const target = Number(el.dataset.target) || 0;
+        const suffix = el.dataset.suffix !== undefined
+            ? el.dataset.suffix
+            : (target === 98 ? "%" : "+");
+        el.textContent = value.toLocaleString("en-IN") + suffix;
+    }
 
-            const target = +counter.dataset.target;
-            const current = +counter.innerText.replace(/\D/g, '');
+    function animateCounter(el) {
+        const target = Number(el.dataset.target) || 0;
 
-            const increment = target / 100;
+        if (reduceMotion) {
+            format(el, target);
+            return;
+        }
 
+        const duration = 1800;
+        const start = performance.now();
 
-            if (current < target) {
+        function frame(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+            format(el, Math.round(target * eased));
+            if (progress < 1) requestAnimationFrame(frame);
+        }
 
-                counter.innerText =
-                    Math.ceil(current + increment) +
-                    (target === 98 ? "%" : "+");
+        requestAnimationFrame(frame);
+    }
 
-                setTimeout(updateCounter, 20);
+    if (!("IntersectionObserver" in window)) {
+        counters.forEach(animateCounter);
+        return;
+    }
 
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                obs.unobserve(entry.target);
             }
-            else {
+        });
+    }, { threshold: 0.4 });
 
-                counter.innerText =
-                    target +
-                    (target === 98 ? "%" : "+");
-
-            }
-
-        };
-
-
-        updateCounter();
-
-    });
-
+    counters.forEach(c => observer.observe(c));
 });
 // STATISTICS COUNTER END
+
+// SCROLL REVEAL
+document.addEventListener("DOMContentLoaded", function () {
+
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const targets = document.querySelectorAll(
+        ".glass-card, .job-card, .dash-card, .dash-stat, .review-card"
+    );
+
+    // Review cards are inside an infinite marquee; animating them would fight the scroll.
+    const items = Array.from(targets).filter(el => !el.closest(".review-track"));
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const el = entry.target;
+            el.classList.add("is-visible");
+            obs.unobserve(el);
+
+            // Remove helper classes afterwards so hover transforms work again
+            setTimeout(() => el.classList.remove("reveal", "is-visible"), 800);
+        });
+    }, { threshold: 0.12 });
+
+    items.forEach(el => {
+        el.classList.add("reveal");
+        observer.observe(el);
+    });
+});
+// SCROLL REVEAL END
 
 // FAQ SEARCH
 document.addEventListener("DOMContentLoaded", () => {
@@ -47,32 +93,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const items = document.querySelectorAll(".faq-item");
 
-    search.addEventListener("keyup", function () {
-        const value = this.value.toLowerCase();
+    search.addEventListener("input", function () {
+        const value = this.value.trim().toLowerCase();
 
         items.forEach(item => {
-            const text = item.innerText.toLowerCase();
-            item.style.display = text.includes(value) ? "block" : "none";
+            const match = item.innerText.toLowerCase().includes(value);
+            item.style.display = match ? "" : "none";
         });
     });
 });
-document.querySelectorAll(".faq-category").forEach(card => {
-    card.addEventListener("mouseenter", () => card.classList.add("shadow-lg"));
-    card.addEventListener("mouseleave", () => card.classList.remove("shadow-lg"));
-});
-// CONTACT FORM VALIDATION 
+// FAQ SEARCH END
+
+// CONTACT FORM VALIDATION
 (function () {
-    const form = document.getElementById('contactForm');
+    const form = document.getElementById("contactForm");
     if (!form) return;
-    const successMsg = document.getElementById('formSuccessMsg');
-    form.addEventListener('submit', function (e) {
+
+    form.addEventListener("submit", function (e) {
         if (!form.checkValidity()) {
-            e.preventDefault(); e.stopPropagation();
+            e.preventDefault();
+            e.stopPropagation();
         } else {
-            // AJAX submission point - replace with fetch to Django view if not using full page POST
-            // e.preventDefault();
-            successMsg.classList.remove('d-none');
+            // Prevent double submits; the POST still goes to the Django view
+            const btn = form.querySelector("[type='submit']");
+            if (btn) btn.disabled = true;
         }
-        form.classList.add('was-validated');
+        form.classList.add("was-validated");
     }, false);
 })();
+// CONTACT FORM VALIDATION END

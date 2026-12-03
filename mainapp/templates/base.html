@@ -12,109 +12,78 @@
         {% endblock %}
     </title>
 
-
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Global CSS -->
-    <link rel="stylesheet" href="https://cloudflare.com" />
-
     <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="stylesheet" href="{% static 'css/style_one.css' %}">
     <link rel="icon" href="{% static 'images/fav1.png' %}" />
-
+    <link rel="stylesheet" href="{% static 'css/theme-upgrade.css' %}">
     {% block extra_css %}
     {% endblock %}
 </head>
 
 <body>
 
-    <!-- NAVBAR-->
-
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-navbar">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top glass-navbar">
 
         <div class="container">
 
             <!-- Logo -->
-
             <a class="navbar-brand fw-bold" href="{% url 'index' %}">
-                <img src="{% static 'images/fav1.png' %}" alt="Galaxy Resources" height="40px" width="40px" />
+                <img src="{% static 'images/fav1.png' %}" alt="Galaxy Resources" height="40" width="40" />
                 job Portal
-
             </a>
 
             <!-- Mobile Toggle -->
-
             <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
-
             </button>
 
             <!-- Menu -->
-
             <div class="collapse navbar-collapse" id="mainNavbar">
 
                 <ul class="navbar-nav ms-auto align-items-lg-center">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'index' %}">
-                            Home
-                        </a>
+                        <a class="nav-link" href="{% url 'index' %}">Home</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'jobs' %}">
-                            Explore Jobs
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'about' %}">
-                            About
-                        </a>
+                        <a class="nav-link" href="{% url 'jobs' %}">Explore Jobs</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'faq' %}">
-                            FAQ
-                        </a>
+                        <a class="nav-link" href="{% url 'about' %}">About</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'contact' %}">
-                            Contact
-                        </a>
+                        <a class="nav-link" href="{% url 'faq' %}">FAQ</a>
                     </li>
 
-                    <li class="nav-item ms-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                    </li>
 
-                        <a href="{% url 'login' %}" class="btn btn-outline-light rounded-pill px-4">
-
-                            Login
-
-                        </a>
-
+                    {% block nav_auth %}
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="{% url 'login' %}" class="btn btn-outline-light rounded-pill px-4">Login</a>
                     </li>
 
                     <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-
-                        <a href="{% url 'register' %}" class="btn btn-gradient rounded-pill px-4">
-
-                            Register
-
-                        </a>
-
+                        <a href="{% url 'register' %}" class="btn btn-gradient rounded-pill px-4">Register</a>
                     </li>
+                    {% endblock %}
 
                 </ul>
 
@@ -125,10 +94,8 @@
     </nav>
 
     <main>
-
         {% block content %}
         {% endblock %}
-
     </main>
 
     <footer class="footer-section">
@@ -138,115 +105,62 @@
             <div class="row gy-5">
 
                 <!-- Company -->
-
-                <div class="col-lg-4">
+                <div class="col-lg-4 col-md-6">
 
                     <h4 class="footer-title">
-
                         <i class="bi bi-stars me-2"></i>
-
                         Galaxy Resources
-
                     </h4>
 
                     <p class="footer-text mt-3">
-
                         Galaxy Resources Pvt. Ltd. is a trusted recruitment
                         and HR solutions company helping employers connect
                         with qualified professionals across multiple industries.
-
                     </p>
 
                 </div>
 
                 <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 col-6">
 
-                <div class="col-lg-2">
-
-                    <h5 class="footer-heading">
-
-                        Company
-
-                    </h5>
+                    <h5 class="footer-heading">Company</h5>
 
                     <ul class="list-unstyled footer-links">
-
-                        <li>
-                            <a href="{% url 'index' %}">
-                                Home
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="{% url 'about' %}">
-                                About
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="{% url 'faq' %}">
-                                FAQ
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="{% url 'contact' %}">
-                                Contact
-                            </a>
-                        </li>
-
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'faq' %}">FAQ</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
                     </ul>
 
                 </div>
 
                 <!-- Services -->
+                <div class="col-lg-3 col-md-6 col-6">
 
-                <div class="col-lg-3">
+                    <h5 class="footer-heading">Services</h5>
 
-                    <h5 class="footer-heading text-light">
-
-                        Services
-
-                    </h5>
-
-                    <ul class="list-unstyled footer-links" style="color:whitesmoke">
-
+                    <ul class="list-unstyled footer-links footer-plain">
                         <li>Permanent Hiring</li>
-
                         <li>Executive Search</li>
-
                         <li>HR Consulting</li>
-
                         <li>Recruitment Process Outsourcing</li>
-
                     </ul>
 
                 </div>
 
                 <!-- Contact -->
+                <div class="col-lg-3 col-md-6">
 
-                <div class="col-lg-3">
-
-                    <h5 class="footer-heading">
-
-                        Connect
-
-                    </h5>
+                    <h5 class="footer-heading">Connect</h5>
 
                     <p class="footer-text">
-
                         <i class="bi bi-envelope-fill me-2"></i>
-
                         info@galaxyresources.com
-
                     </p>
 
                     <p class="footer-text">
-
                         <i class="bi bi-telephone-fill me-2"></i>
-
                         8188998899, 8188998866
-
                     </p>
 
                     <div class="social-icons mt-4">
@@ -259,9 +173,11 @@
                         <a href="https://www.linkedin.com/company/grpl-india/" aria-label="LinkedIn">
                             <i class="bi bi-linkedin"></i>
                         </a>
+
                         <a href="https://www.youtube.com/@grplindia" aria-label="Youtube">
                             <i class="bi bi-youtube"></i>
                         </a>
+
                         <a href="https://www.youtube.com/@grplindia" aria-label="Twitter">
                             <i class="bi bi-twitter-x"></i>
                         </a>
@@ -277,26 +193,18 @@
             <div class="row">
 
                 <div class="col-md-6">
-
                     <p class="copyright">
-
                         © {% now "Y" %} Galaxy Resources Pvt. Ltd.
                         All Rights Reserved.
-
                     </p>
-
                 </div>
 
                 <div class="col-md-6 text-md-end">
-
                     <p class="copyright">
-
                         Designed with
                         <i class="bi bi-heart-fill text-danger"></i>
                         By Kiran Verma
-
                     </p>
-
                 </div>
 
             </div>
@@ -306,7 +214,7 @@
     </footer>
 
     <!-- Bootstrap Bundle -->
-    <script src="{% static 'js/bootstrap.bundle.js'%}"></script>
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
 
     <!-- Global JS -->
     <script src="{% static 'js/app.js' %}"></script>

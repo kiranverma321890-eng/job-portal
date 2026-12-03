@@ -1,0 +1,290 @@
+/* =========================================================
+   THEME UPGRADE: loads after style.css
+   ========================================================= */
+:root {
+    --accent-warm: #F59E0B;
+    --accent-warm-dark: #D98700;
+}
+
+/* Bootstrap's cyan .text-info clashed with the navy/blue palette */
+.text-info {
+    color: var(--accent) !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-warm);
+    outline-offset: 2px;
+}
+
+/* ---------- Accent button ---------- */
+.btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent-warm);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-accent:hover {
+    background: var(--accent-warm-dark);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* ---------- Hero (no image) ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(600px circle at 85% 15%, rgba(79, 157, 222, .45), transparent 60%),
+        radial-gradient(500px circle at 5% 95%, rgba(245, 158, 11, .20), transparent 60%),
+        linear-gradient(135deg, #14284a 0%, #1E3A5F 55%, #2b5f94 100%);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, .13) 1px, transparent 1px);
+    background-size: 26px 26px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+    pointer-events: none;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    font-size: .875rem;
+    font-weight: 500;
+}
+
+.hero-eyebrow i {
+    color: var(--accent-warm);
+}
+
+.hero-highlight {
+    color: var(--accent-warm);
+}
+
+.hero-text {
+    color: #E3ECF6;
+}
+
+/* ---------- Hero search ---------- */
+.hero-search {
+    display: flex;
+    gap: 8px;
+    max-width: 620px;
+    padding: 8px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+}
+
+.hero-search-field {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 12px;
+}
+
+.hero-search-field + .hero-search-field {
+    border-left: 1px solid var(--border);
+}
+
+.hero-search-field i {
+    color: var(--secondary);
+    font-size: 1.1rem;
+}
+
+.hero-search-field input {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text-main);
+    font: inherit;
+}
+
+.hero-note {
+    margin: 18px 0 0;
+    color: #D6E4F0;
+}
+
+.hero-note a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent-warm);
+}
+
+.hero-note a:hover {
+    color: var(--accent-warm);
+}
+
+/* ---------- Hero floating cards ---------- */
+.hero-visual {
+    position: relative;
+    min-height: 400px;
+}
+
+.float-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 320px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+    animation: floaty 6s ease-in-out infinite;
+}
+
+.float-card .ico {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.float-card strong {
+    display: block;
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.float-card small {
+    color: var(--text-muted);
+}
+
+.float-card .pill {
+    margin-left: auto;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(245, 158, 11, .18);
+    color: #8A5A00;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fc-1 { top: 10px;  left: 8%; }
+.fc-2 { top: 140px; right: 0;  animation-delay: -2s; }
+.fc-3 { top: 270px; left: 0;   animation-delay: -4s; }
+
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+/* ---------- Small accent touches ---------- */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 4px;
+    background: var(--accent-warm);
+}
+
+.text-center .section-title::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-heading::after {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 3px;
+    margin-top: 8px;
+    border-radius: 3px;
+    background: var(--accent-warm);
+}
+
+.job-card a:hover {
+    color: var(--accent-warm-dark);
+}
+
+.dash-nav a.active {
+    box-shadow: inset 3px 0 0 var(--accent-warm);
+}
+
+/* ---------- FAQ card hover (moved from JS) ---------- */
+.faq-category {
+    transition: box-shadow .3s;
+}
+
+.faq-category:hover {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175);
+}
+
+/* ---------- Scroll reveal (class added/removed by app.js) ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 576px) {
+    .hero-search {
+        flex-direction: column;
+    }
+
+    .hero-search-field + .hero-search-field {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+    }
+
+    .btn-accent {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .float-card {
+        animation: none;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

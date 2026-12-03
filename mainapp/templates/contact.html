@@ -23,10 +23,10 @@
     <div class="row g-4 align-items-stretch">
 
       <!-- Form -->
-      <div class="col-lg-6" data-aos="fade-right">
+      <div class="col-lg-6 m-2 mt-3" data-aos="fade-right">
         <div class="glass-card contact-form-card h-100">
 
-          <h3 class="mb-4">Send Us a Message</h3>
+          <h3 class="m-2">Send Us a Message</h3>
 
           {% if messages %}
           {% for m in messages %}
@@ -42,9 +42,9 @@
 
             {% csrf_token %}
 
-            <div class="row g-2">
+            <div class="1">
 
-              <div class="col-12">
+              <div class="col-11 mx-auto">
                 <label class="form-label">Full Name</label>
                 <input type="text" class="form-control" name="name" required>
                 <div class="invalid-feedback">
@@ -52,7 +52,7 @@
                 </div>
               </div>
 
-              <div class="col-12">
+              <div class="col-11 mx-auto">
                 <label class="form-label">Phone Number</label>
                 <input type="tel" class="form-control" name="contactno"
                   pattern="[0-9]{10}" required>
@@ -61,7 +61,7 @@
                 </div>
               </div>
 
-              <div class="col-12">
+              <div class="col-11 mx-auto">
                 <label class="form-label">Email Address</label>
                 <input type="email" class="form-control"
                   name="emailaddress" required>
@@ -70,7 +70,7 @@
                 </div>
               </div>
 
-              <div class="col-12">
+              <div class="col-11 mx-auto">
                 <label class="form-label">Message</label>
                 <textarea class="form-control" name="enquirytext"
                   rows="5" required></textarea>
@@ -79,7 +79,7 @@
                 </div>
               </div>
 
-              <div class="col-12 mt-4">
+              <div class="col-11 mx-auto mt-2">
                 <button type="submit" class="btn btn-gradient w-100">
                   Send Message
                   <i class="bi bi-send-fill ms-2"></i>
@@ -125,8 +125,8 @@
 
 
 <!-- Get In Touch -->
-<div class="container text-center get-touch-title" data-aos="fade-up">
-  <h2 class="section-title">Get In Touch</h2>
+<div class="container text-center get-touch-title" data-aos="fade-up mt-3">
+  <h2 class="section-title mt-4">Get In Touch</h2>
 </div>
 
 
