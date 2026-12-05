@@ -26,7 +26,9 @@ SECRET_KEY = 'django-insecure-3p7gwp7jzz4j^=ke==*otzhtfd(lhto7wf-=+j&$na-a_=9-7^
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['kiran321.pythonanywhere.com']
+ALLOWED_HOSTS = ['kiran321.pythonanywhere.com','localhost',
+    '127.0.0.1',
+    ]
 
 
 # Application definition
@@ -119,9 +121,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
-STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATIC_ROOT = os.path.join(BASE_DIR,  'static')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
