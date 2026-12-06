@@ -21,15 +21,27 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-3p7gwp7jzz4j^=ke==*otzhtfd(lhto7wf-=+j&$na-a_=9-7^'
+SECRET_KEY = os.environ.get('django-insecure-3p7gwp7jzz4j^=ke==*otzhtfd(lhto7wf-=+j&$na-a_=9-7^', 'django-insecure-local-development-key'
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['kiran321.pythonanywhere.com','localhost',
+ALLOWED_HOSTS = [
+    'localhost',
     '127.0.0.1',
-    ]
+    '.railway.app',
+]
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.railway.app',
+]
+
+ROOT_URLCONF = 'jobportal.urls'
+
+WSGI_APPLICATION = 'jobportal.wsgi.application'
+STATIC_ROOT = os.path.join(BASE_DIR,  'staticfiles')
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Application definition
 
@@ -47,6 +59,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -54,8 +67,6 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
-
-ROOT_URLCONF = 'jobportal.urls'
 
 TEMPLATES = [
     {
@@ -72,20 +83,29 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'jobportal.wsgi.application'
 
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
-        conn_max_age=600,
-        conn_health_checks=True,
-    )
-}
+DATABASE_URL = os.environ.get('DATABASE_URL')
 
+if DATABASE_URL:
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600,
+            conn_health_checks=True,
+            ssl_require=True,
+        )
+    }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -122,8 +142,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
-STATIC_ROOT = os.path.join(BASE_DIR,  'static')
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
