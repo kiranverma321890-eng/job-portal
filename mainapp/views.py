@@ -62,6 +62,9 @@ def register(request):
         keyskill = request.POST.get("keyskill")
         address = request.POST.get("address")
         password = request.POST.get("password")
+        if LoginInfo.objects.filter(username=emailaddress).exists() or JobSeeker.objects.filter(emailaddress=emailaddress).exists():
+            messages.error(request, "An account with this email already exists")
+            return redirect("register")
         js = JobSeeker(name=name,gender=gender,contactno=contactno,emailaddress=emailaddress,qualification=qualification,experience=experience,keyskill=keyskill,address=address,)
         li = LoginInfo(usertype = 'jobseeker', username = emailaddress, password = password)
         js.save()
