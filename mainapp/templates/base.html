@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="{% static 'mainapp/css/bootstrap.css' %}">
     <link rel="stylesheet" href="{% static 'mainapp/css/style.css' %}">
     <link rel="icon" href="{% static 'mainapp/images/fav1.png' %}" />
-    <link rel="stylesheet" href="{% static 'css/theme-upgrade.css' %}">
+    <link rel="stylesheet" href="{% static 'mainapp/css/theme-upgrade.css' %}">
     {% block extra_css %}
     {% endblock %}
 </head>
@@ -39,7 +39,7 @@
 
             <!-- Logo -->
             <a class="navbar-brand fw-bold" href="{% url 'index' %}">
-                <img src="{% static 'images/fav1.png' %}" alt="Galaxy Resources" height="40" width="40" />
+                <img src="{% static 'mainapp/images/fav1.png' %}" alt="Galaxy Resources" height="40" width="40" />
                 job Portal
             </a>
 
@@ -214,10 +214,10 @@
     </footer>
 
     <!-- Bootstrap Bundle -->
-    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'mainapp/js/bootstrap.bundle.js' %}"></script>
 
     <!-- Global JS -->
-    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'mainapp/js/app.js' %}"></script>
 
     {% block extra_js %}
     {% endblock %}
