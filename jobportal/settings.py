@@ -18,10 +18,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
-SECRET_KEY = os.environ.get(
-    '(i@qj$uyhb2=*0u!78kjd7hdg+c0e4k0vvp)qjrmk+4s(p3o8$',
-    'django-insecure-local-development-only-change-this-key'
-)
+SECRET_KEY = os.environ.get('SECRET_KEY')
+
+if not SECRET_KEY:
+    if DEBUG:
+        # Local development only
+        SECRET_KEY = 'django-insecure-local-development-only-change-this-key'
+    else:
+        raise RuntimeError('SECRET_KEY environment variable is required when DEBUG is off')
 
 ALLOWED_HOSTS = [
     'localhost',
