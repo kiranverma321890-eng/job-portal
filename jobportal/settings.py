@@ -42,9 +42,10 @@ CSRF_TRUSTED_ORIGINS = [
 ROOT_URLCONF = 'jobportal.urls'
 
 WSGI_APPLICATION = 'jobportal.wsgi.application'
-STATIC_ROOT = os.path.join(BASE_DIR,  'staticfiles')
+STATIC_ROOT = BASE_DIR /  'static'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
+STATIC_URL = '/static/'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 # Application definition
 
 INSTALLED_APPS = [
@@ -143,8 +144,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = '/static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
