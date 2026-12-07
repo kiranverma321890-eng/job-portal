@@ -1,6 +1,7 @@
 from django.shortcuts import render,redirect
 from .models import LoginInfo, JobSeeker, Enquiry
 from django.contrib import messages
+from django.contrib.auth.hashers import check_password
 from adminapp.models import JobInfo
 import datetime
 
@@ -36,7 +37,14 @@ def login(request):
         username = request.POST.get("username")
         password = request.POST.get("password")
         try:
-            user = LoginInfo.objects.get(username=username,password=password)
+            user = LoginInfo.objects.get(username=username)
+            stored = user.password
+            if stored.startswith('pbkdf2_sha256$'):
+                valid = check_password(password, stored)
+            else:
+                valid = stored == password
+            if not valid:
+                raise LoginInfo.DoesNotExist
             if user is not None:
                 if user.usertype == 'admin':
                     messages.success(request, "welcome Admin")
