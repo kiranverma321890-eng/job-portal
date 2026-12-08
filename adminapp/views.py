@@ -51,7 +51,10 @@ def postjob(request):
                 title = request.POST.get("title")
                 description = request.POST.get("description")
                 location = request.POST.get("location")
-                salary = request.POST.get("salary")
+                salary = (request.POST.get("salary") or "").replace(",", "").strip()
+                if not salary.isdigit():
+                    messages.error(request, "Salary must be a whole number, e.g. 50000")
+                    return redirect('postjob')
                 jobtype = request.POST.get("jobtype")
                 lastdate = request.POST.get("lastdate")
                 posteddate = datetime.date.today().strftime("%d/%m/%Y")
